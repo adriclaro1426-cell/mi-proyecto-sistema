@@ -1,0 +1,27 @@
+{
+  "name": "pos-local",
+  "version": "1.0.0",
+  "description": "Punto de venta local con inventario, cobros y cierre de caja.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.cjs -i css/base.css -o css/app.css --minify",
+    "prestart": "npm run build",
+    "start": "node --env-file-if-exists=.env server/servidor.js",
+    "importar": "node --env-file-if-exists=.env server/importar.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bootstrap-icons": "^1.13.1",
+    "express": "^5.1.0",
+    "jspdf": "^4.0.0",
+    "jspdf-autotable": "^5.0.2"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
